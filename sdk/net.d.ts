@@ -153,6 +153,8 @@ declare class HttpStreamSource {
 	close(): void;
 }
 
+type XMLHttpRequestResponseType = "" | "text" | "arraybuffer";
+
 /**
  * Use XMLHttpRequest (XHR) objects to interact with servers.
  * Despite its name, XMLHttpRequest can be used to retrieve any type of data, not just XML.
@@ -175,10 +177,21 @@ declare class XMLHttpRequest {
 	status: number;
 
 	/**
-	 * Holds the property that that contains the response to the request as text,
-	 * or null if the request was unsuccessful or has not yet been sent.
+	 * Holds the enumerated string value specifying the type of data contained in the response.
 	 */
-	responseText: string;
+	responseType: XMLHttpRequestResponseType;
+
+	/**
+	 * Holds the response body content as a string or ArrayBuffer depending on responseType,
+	 * or null if the request was unsuccessful or has not yet completed in binary mode.
+	 */
+	readonly response: string | ArrayBuffer | null;
+
+	/**
+	 * Holds the property that contains the response to the request as text,
+	 * or an empty string if the request was unsuccessful, has not yet completed, or responseType is "arraybuffer".
+	 */
+	readonly responseText: string;
 
 	/**
 	 * Holds the property that determines the event handler that is called whenever the readyState attribute changes.
@@ -215,7 +228,7 @@ declare class XMLHttpRequest {
 	 * @param data - HTTP request payload.
 	 * @param timeout - Request timeout(milliseconds). Default value is 30000.
 	 */
-	send(data?: string, timeout?: number): void;
+	send(data?: string | ArrayBuffer | ArrayBufferView | null, timeout?: number): void;
 
 	/**
 	 * Method that used to abort the request if it has already been sent.
