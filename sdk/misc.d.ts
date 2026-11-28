@@ -259,3 +259,12 @@ declare function setInterval(callback: () => void, intervalMilliseconds: number,
  * Function that used to clear a timer set with the {@link setInterval} function.
  */
 declare function clearInterval(handle: number): void;
+
+/**
+ * Global function that loads a file from a package.
+ *
+ * @param packageId - Identifier of the package containing the file.
+ * @param path - Path to the file inside the package.
+ * @returns Module exports object for `.js` files, parsed value for `.json` files, or `Uint8Array` with raw file bytes for any other file.
+ */
+declare function require<T = any>(packageId: string, path: string): T;
